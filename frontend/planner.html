@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - EduAgent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>EduAgent Study Planner</h2>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tutor.html">AI Tutor</a>
+    </nav>
+</header>
+
+<main class="content">
+    <h1>Create Your Study Plan</h1>
+
+    <input type="text" id="studySubject"
+        placeholder="Enter subject">
+
+    <input type="number" id="studyHours"
+        placeholder="Available study hours per day" min="1" max="24">
+
+    <input type="text" id="studyGoal"
+        placeholder="Your learning goal">
+
+    <button class="btn" onclick="createPlan()">Generate Study Plan</button>
+
+    <div id="planResult" class="response"></div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduAgent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>EduAgent Dashboard</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="tutor.html">AI Tutor</a>
+        <a href="planner.html">Study Planner</a>
+    </nav>
+</header>
+
+<main class="dashboard">
+
+    <h1 id="welcomeMessage">Welcome, Student!</h1>
+    <p>Your personalized learning dashboard.</p>
+
+    <!-- Feature Cards -->
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>AI Tutor</h3>
+            <p>Ask questions and understand concepts.</p>
+            <a href="tutor.html" class="btn">Open Tutor</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Study Planner</h3>
+            <p>Create your personalized study plan.</p>
+            <a href="planner.html" class="btn">Open Planner</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Assessment</h3>
+            <p>Test your knowledge with AI-generated questions.</p>
+            <button class="btn" onclick="startAssessment()">
+                Generate Questions
+            </button>
+        </div>
+
+    </div>
+
+    <!-- AI Assessment -->
+    <div class="feature-card assessment-box">
+
+        <h2>AI Assessment</h2>
+
+        <input
+            type="text"
+            id="quizTopic"
+            placeholder="Enter a topic (Example: Python)"
+        >
+
+        <button class="btn" onclick="startAssessment()">
+            Generate Questions
+        </button>
+
+        <div id="assessmentResult"></div>
+
+    </div>
+
+    <!-- Interactive Quiz -->
+    <div class="feature-card" id="quizSection" style="display:none;">
+
+        <h2>Take Your Quiz</h2>
+
+        <div id="quizQuestions"></div>
+
+        <button class="btn" onclick="submitQuiz()">
+            Submit Quiz
+        </button>
+
+        <h3 id="quizScore"></h3>
+
+    </div>
+
+    <!-- Student Progress -->
+    <div class="feature-card" id="progressSection">
+
+        <h2>My Learning Progress</h2>
+
+        <div class="progress-stats">
+
+            <div>
+                <h3 id="totalQuizzes">0</h3>
+                <p>Total Quizzes</p>
+            </div>
+
+            <div>
+                <h3 id="averageScore">0%</h3>
+                <p>Average Score</p>
+            </div>
+
+            <div>
+                <h3 id="highestScore">0%</h3>
+                <p>Highest Score</p>
+            </div>
+
+        </div>
+<h3>Performance Analysis</h3>
+
+<div class="progress-stats">
+    <div>
+        <h3 id="correctAnswers">0</h3>
+        <p>Correct Answers</p>
+    </div>
+
+    <div>
+        <h3 id="wrongAnswers">0</h3>
+        <p>Wrong Answers</p>
+    </div>
+</div>
+        <h3>Quiz History</h3>
+
+        <div id="quizHistory"></div>
+
+    </div>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>

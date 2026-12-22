@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor - EduAgent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>EduAgent AI Tutor</h2>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="planner.html">Planner</a>
+    </nav>
+</header>
+
+<main class="content">
+    <h1>Ask Your AI Tutor</h1>
+    <p>Enter any topic or question. Your AI tutor will explain it.</p>
+
+    <textarea id="tutorQuestion"
+        placeholder="Example: Explain Artificial Intelligence"></textarea>
+
+    <button class="btn" onclick="askTutor()">Ask AI Tutor</button>
+
+    <div id="tutorResponse" class="response"></div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

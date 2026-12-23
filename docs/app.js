@@ -1,5 +1,5 @@
 
-const API_URL = "https://eduagent-jchb.onrender.com";
+const API_URL = "";
 
 // =====================================
 // AI TUTOR
@@ -441,27 +441,7 @@ function parseQuizQuestions(text) {
 
     return questions;
 }
-        const firstOption = block.search(/\n\s*A\)\s*/);
-
-        if (!answerMatch || !firstOption) return;
-
-        const question = block.substring(0, firstOption).trim();
-
-        if (question && Object.keys(options).length === 4) {
-
-            questions.push({
-                question: question,
-                options: options,
-                correctAnswer: answerMatch[1].toUpperCase()
-            });
-
-        }
-
-    });
-
-    return questions;
-}
-
+        
 // Display one question
 function renderQuestion() {
 

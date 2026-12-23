@@ -1,21 +1,31 @@
 
-from flask import Flask, request, jsonify
+import os
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from agents.coordinator import EduAgentCoordinator
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS_DIR = os.path.join(BASE_DIR, "docs")
+
+app = Flask(__name__, static_folder=DOCS_DIR)
 CORS(app)
 
 coordinator = EduAgentCoordinator()
 
 
-@app.route("/", methods=["GET"])
+# Frontend Home Page
+@app.route("/")
 def home():
-    return jsonify({
-        "message": "Welcome to EduAgent AI Learning System"
-    })
+    return send_from_directory(DOCS_DIR, "index.html")
 
 
+# Frontend HTML, CSS, JavaScript files
+@app.route("/<path:filename>")
+def frontend(filename):
+    return send_from_directory(DOCS_DIR, filename)
+
+
+# Save Student Profile
 @app.route("/profile", methods=["POST"])
 def profile():
     data = request.get_json() or {}
@@ -34,6 +44,7 @@ def profile():
     })
 
 
+# AI Tutor
 @app.route("/tutor", methods=["POST"])
 def tutor():
     data = request.get_json() or {}
@@ -47,6 +58,7 @@ def tutor():
     return jsonify({"answer": answer})
 
 
+# Study Planner
 @app.route("/planner", methods=["POST"])
 def planner():
     data = request.get_json() or {}
@@ -70,6 +82,7 @@ def planner():
     return jsonify({"plan": plan})
 
 
+# AI Assessment
 @app.route("/assess", methods=["POST"])
 def assess():
     data = request.get_json() or {}
@@ -84,7 +97,6 @@ def assess():
 
 
 if __name__ == "__main__":
-    import os
     app.run(
         host="0.0.0.0",
         port=int(os.environ.get("PORT", 5000)),

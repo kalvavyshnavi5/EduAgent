@@ -2,7 +2,7 @@
 const API_URL = "https://eduagent-jchb.onrender.com";
 
 // ===============================
-// AI TUTOR CODE
+// AI TUTOR
 // ===============================
 
 async function askTutor() {
@@ -28,9 +28,7 @@ async function askTutor() {
         return;
     }
 
-    if (askButton) {
-        askButton.disabled = true;
-    }
+    if (askButton) askButton.disabled = true;
 
     answerBox.innerText = "AI is thinking... Please wait.";
 
@@ -40,7 +38,7 @@ async function askTutor() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ question: question })
+            body: JSON.stringify({ question })
         });
 
         const data = await response.json();
@@ -50,9 +48,7 @@ async function askTutor() {
         }
 
         answerBox.innerText =
-            data.answer ||
-            data.response ||
-            data.message ||
+            data.answer || data.response || data.message ||
             JSON.stringify(data, null, 2);
 
     } catch (error) {
@@ -60,15 +56,17 @@ async function askTutor() {
         answerBox.innerText = "Error: " + error.message;
 
     } finally {
-        if (askButton) {
-            askButton.disabled = false;
-        }
+        if (askButton) askButton.disabled = false;
     }
 }
 
-// AI Tutor button event
+// ===============================
+// PAGE EVENT LISTENERS
+// ===============================
+
 document.addEventListener("DOMContentLoaded", function () {
 
+    // AI Tutor button
     const button = document.getElementById("askButton");
 
     if (button) {
@@ -76,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ===============================
-    // LOGIN CODE
+    // LOGIN
     // ===============================
 
     const loginForm = document.getElementById("loginForm");
@@ -87,9 +85,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            const name = document.getElementById("studentName").value.trim();
-            const email = document.getElementById("studentEmail").value.trim();
+            const nameInput = document.getElementById("studentName");
+            const emailInput = document.getElementById("studentEmail");
             const message = document.getElementById("loginMessage");
+
+            if (!nameInput || !emailInput || !message) {
+                console.error("Login HTML elements missing");
+                alert("Login page elements not found. Please refresh the page.");
+                return;
+            }
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+
+            if (!name || !email) {
+                message.innerText = "Please enter your name and email.";
+                return;
+            }
 
             message.innerText = "Please wait...";
 

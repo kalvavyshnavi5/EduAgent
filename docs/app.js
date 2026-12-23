@@ -250,3 +250,66 @@ async function createPlan() {
 
     }
 }
+
+// =====================================
+// AI ASSESSMENT
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const generateButton = document.getElementById("generateQuestions");
+
+    if (!generateButton) return;
+
+    generateButton.addEventListener("click", async function () {
+
+        const topicInput = document.getElementById("assessmentTopic");
+        const resultBox = document.getElementById("assessmentResult");
+
+        const topic = topicInput.value.trim();
+
+        if (!topic) {
+            resultBox.innerText = "Please enter a topic.";
+            return;
+        }
+
+        generateButton.disabled = true;
+        resultBox.innerText = "Generating questions... Please wait.";
+
+        try {
+
+            const response = await fetch(`${API_URL}/assess`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    topic: topic
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || data.message || "Failed to generate questions");
+            }
+
+            resultBox.innerText =
+                typeof data === "string"
+                    ? data
+                    : JSON.stringify(data, null, 2);
+
+        } catch (error) {
+
+            console.error("Assessment Error:", error);
+            resultBox.innerText = "Error: " + error.message;
+
+        } finally {
+
+            generateButton.disabled = false;
+
+        }
+
+    });
+
+});

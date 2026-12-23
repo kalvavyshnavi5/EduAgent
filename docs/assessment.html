@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assessment - EduAgent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>EduAgent AI Assessment</h2>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tutor.html">AI Tutor</a>
+        <a href="planner.html">Study Planner</a>
+    </nav>
+</header>
+
+<main class="content">
+    <h1>AI Assessment</h1>
+    <p>Enter a topic to generate questions.</p>
+
+    <input
+        type="text"
+        id="assessmentTopic"
+        placeholder="Enter topic (Example: Python Basics)"
+    >
+
+    <button class="btn" id="generateQuestions" type="button">
+        Generate Questions
+    </button>
+
+    <div id="assessmentResult" class="response"></div>
+</main>
+
+<script src="app.js?v=9" defer></script>
+
+</body>
+</html>

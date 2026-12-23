@@ -193,3 +193,60 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+// =====================================
+// STUDY PLANNER
+// =====================================
+
+async function createPlan() {
+
+    const subject = document.getElementById("studySubject").value.trim();
+    const hours = document.getElementById("studyHours").value;
+    const goal = document.getElementById("studyGoal").value.trim();
+
+    const resultBox = document.getElementById("planResult");
+
+    if (!subject || !hours || !goal) {
+        resultBox.innerText = "Please fill in all fields.";
+        return;
+    }
+
+    if (Number(hours) < 1 || Number(hours) > 24) {
+        resultBox.innerText = "Study hours must be between 1 and 24.";
+        return;
+    }
+
+    resultBox.innerText = "Generating your study plan...";
+
+    try {
+
+        const response = await fetch(`${API_URL}/planner`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                subject: subject,
+                hours: Number(hours),
+                goal: goal
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || data.message || "Failed to generate plan");
+        }
+
+        resultBox.innerText =
+            data.plan ||
+            data.response ||
+            data.message ||
+            JSON.stringify(data, null, 2);
+
+    } catch (error) {
+
+        console.error("Study Planner Error:", error);
+        resultBox.innerText = "Error: " + error.message;
+
+    }
+}

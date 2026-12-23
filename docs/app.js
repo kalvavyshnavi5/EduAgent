@@ -1,11 +1,12 @@
 
 const API_URL = "https://eduagent-jchb.onrender.com";
 
-// ===============================
+// =====================================
 // AI TUTOR
-// ===============================
+// =====================================
 
 async function askTutor() {
+
     const questionInput =
         document.getElementById("tutorQuestion") ||
         document.getElementById("question");
@@ -28,54 +29,69 @@ async function askTutor() {
         return;
     }
 
-    if (askButton) askButton.disabled = true;
+    if (askButton) {
+        askButton.disabled = true;
+    }
 
     answerBox.innerText = "AI is thinking... Please wait.";
 
     try {
+
         const response = await fetch(`${API_URL}/tutor`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ question })
+            body: JSON.stringify({ question: question })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.message || "Server error");
+            throw new Error(
+                data.error || data.message || "Server error"
+            );
         }
 
         answerBox.innerText =
-            data.answer || data.response || data.message ||
+            data.answer ||
+            data.response ||
+            data.message ||
             JSON.stringify(data, null, 2);
 
     } catch (error) {
+
         console.error("AI Tutor Error:", error);
         answerBox.innerText = "Error: " + error.message;
 
     } finally {
-        if (askButton) askButton.disabled = false;
+
+        if (askButton) {
+            askButton.disabled = false;
+        }
+
     }
 }
 
-// ===============================
+// =====================================
 // PAGE EVENT LISTENERS
-// ===============================
+// =====================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // AI Tutor button
+    // =================================
+    // AI TUTOR BUTTON
+    // =================================
+
     const button = document.getElementById("askButton");
 
     if (button) {
         button.addEventListener("click", askTutor);
     }
 
-    // ===============================
-    // LOGIN
-    // ===============================
+    // =================================
+    // LOGIN FORM
+    // =================================
 
     const loginForm = document.getElementById("loginForm");
 
@@ -85,21 +101,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            const nameInput = document.getElementById("studentName");
-            const emailInput = document.getElementById("studentEmail");
-            const message = document.getElementById("loginMessage");
+            const nameInput =
+                loginForm.querySelector("#studentName");
 
-            if (!nameInput || !emailInput || !message) {
-                console.error("Login HTML elements missing");
-                alert("Login page elements not found. Please refresh the page.");
+            const emailInput =
+                loginForm.querySelector("#studentEmail");
+
+            let message =
+                document.getElementById("loginMessage");
+
+            // Create message element if missing
+            if (!message) {
+
+                message = document.createElement("p");
+
+                message.id = "loginMessage";
+
+                loginForm.appendChild(message);
+
+            }
+
+            // Check input fields
+            if (!nameInput || !emailInput) {
+
+                console.error("Name or Email input not found");
+
+                message.innerText =
+                    "Name or Email field is missing.";
+
                 return;
             }
 
             const name = nameInput.value.trim();
+
             const email = emailInput.value.trim();
 
             if (!name || !email) {
-                message.innerText = "Please enter your name and email.";
+
+                message.innerText =
+                    "Please enter your name and email.";
+
                 return;
             }
 
@@ -107,31 +148,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
             try {
 
-                const response = await fetch(`${API_URL}/profile`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name: name,
-                        email: email
-                    })
-                });
+                const response = await fetch(
+                    `${API_URL}/profile`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            name: name,
+                            email: email
+                        })
+                    }
+                );
 
                 const data = await response.json();
 
                 if (!response.ok) {
-                    throw new Error(data.message || "Login failed");
+
+                    throw new Error(
+                        data.message || "Login failed"
+                    );
+
                 }
 
-                message.innerText = "Profile saved successfully!";
+                message.innerText =
+                    "Profile saved successfully!";
 
                 window.location.href = "dashboard.html";
 
             } catch (error) {
 
                 console.error("Login Error:", error);
-                message.innerText = "Error: " + error.message;
+
+                message.innerText =
+                    "Error: " + error.message;
 
             }
 

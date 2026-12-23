@@ -1,6 +1,10 @@
 
 const API_URL = "https://eduagent-jchb.onrender.com";
 
+// ===============================
+// AI TUTOR CODE
+// ===============================
+
 async function askTutor() {
     const questionInput =
         document.getElementById("tutorQuestion") ||
@@ -62,11 +66,65 @@ async function askTutor() {
     }
 }
 
-// Support both index.html and tutor.html
+// AI Tutor button event
 document.addEventListener("DOMContentLoaded", function () {
+
     const button = document.getElementById("askButton");
 
     if (button) {
         button.addEventListener("click", askTutor);
     }
+
+    // ===============================
+    // LOGIN CODE
+    // ===============================
+
+    const loginForm = document.getElementById("loginForm");
+
+    if (loginForm) {
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("studentName").value.trim();
+            const email = document.getElementById("studentEmail").value.trim();
+            const message = document.getElementById("loginMessage");
+
+            message.innerText = "Please wait...";
+
+            try {
+
+                const response = await fetch(`${API_URL}/profile`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Login failed");
+                }
+
+                message.innerText = "Profile saved successfully!";
+
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+
+                console.error("Login Error:", error);
+                message.innerText = "Error: " + error.message;
+
+            }
+
+        });
+
+    }
+
 });

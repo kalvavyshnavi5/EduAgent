@@ -394,6 +394,7 @@ async function startAssessment() {
 }
 
 // Convert AI text into quiz questions
+// Convert AI text into quiz questions
 function parseQuizQuestions(text) {
 
     const blocks = text.split(/Question\s+\d+\s*:/i).slice(1);
@@ -401,18 +402,45 @@ function parseQuizQuestions(text) {
 
     blocks.forEach(block => {
 
-        const answerMatch = block.match(/Correct Answer:\s*([A-D])/i);
+        const answerMatch = block.match(
+            /Correct Answer:\s*([A-D])/i
+        );
 
-        const optionPattern =
-            /(?:^|\n)\s*([A-D])\)\s*([\s\S]*?)(?=\n\s*[A-D]\)\s*|\n\s*Correct Answer:|$)/g;
+        if (!answerMatch) return;
+
+        const optionMatches = [
+            ...block.matchAll(/^[ \t]*([A-D])\)[ \t]*(.+)$/gm)
+        ];
 
         const options = {};
-        let match;
 
-        while ((match = optionPattern.exec(block)) !== null) {
+        optionMatches.forEach(match => {
             options[match[1].toUpperCase()] = match[2].trim();
+        });
+
+        const firstOption = block.search(/^[ \t]*A\)/m);
+
+        if (firstOption === -1) return;
+
+        const question = block.substring(0, firstOption).trim();
+
+        if (
+            question &&
+            ["A", "B", "C", "D"].every(option => options[option])
+        ) {
+
+            questions.push({
+                question: question,
+                options: options,
+                correctAnswer: answerMatch[1].toUpperCase()
+            });
+
         }
 
+    });
+
+    return questions;
+}
         const firstOption = block.search(/\n\s*A\)\s*/);
 
         if (!answerMatch || !firstOption) return;

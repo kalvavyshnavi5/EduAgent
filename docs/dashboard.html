@@ -69,19 +69,27 @@
     </div>
 
     <!-- Interactive Quiz -->
-    <div class="feature-card" id="quizSection" style="display:none;">
+    
+<!-- Interactive Quiz -->
+<div class="feature-card" id="quizSection" style="display:none;">
 
-        <h2>Take Your Quiz</h2>
+    <h2>Take Your Quiz</h2>
 
-        <div id="quizQuestions"></div>
+    <p id="questionNumber"></p>
 
-        <button class="btn" onclick="submitQuiz()">
-            Submit Quiz
-        </button>
+    <div id="quizQuestions"></div>
 
-        <h3 id="quizScore"></h3>
+    <button class="btn" id="nextQuestionBtn" onclick="nextQuestion()">
+        Next Question
+    </button>
 
-    </div>
+    <button class="btn" id="submitQuizBtn" onclick="submitQuiz()" style="display:none;">
+        Submit Quiz
+    </button>
+
+    <h3 id="quizScore"></h3>
+
+</div>
 
     <!-- Student Progress -->
     <div class="feature-card" id="progressSection">

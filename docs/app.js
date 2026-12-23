@@ -1,23 +1,34 @@
 
 const API_URL = "https://eduagent-jchb.onrender.com";
 
-// Get elements from HTML
-const questionInput = document.getElementById("question");
-const askButton = document.getElementById("askButton");
-const answerBox = document.getElementById("answer");
+async function askTutor() {
+    const questionInput =
+        document.getElementById("tutorQuestion") ||
+        document.getElementById("question");
 
-// Ask AI Tutor
-async function askAITutor() {
-    const question = questionInput.value.trim();
+    const answerBox =
+        document.getElementById("tutorResponse") ||
+        document.getElementById("answer");
 
-    if (!question) {
-        answerBox.innerText = "Please enter a question.";
+    const askButton = document.getElementById("askButton");
+
+    if (!questionInput || !answerBox) {
+        console.error("Tutor HTML elements not found");
         return;
     }
 
-    askButton.disabled = true;
-    askButton.innerText = "Thinking...";
-    answerBox.innerText = "Please wait. AI is preparing your answer...";
+    const question = questionInput.value.trim();
+
+    if (!question) {
+        answerBox.innerText = "Please enter your question.";
+        return;
+    }
+
+    if (askButton) {
+        askButton.disabled = true;
+    }
+
+    answerBox.innerText = "AI is thinking... Please wait.";
 
     try {
         const response = await fetch(`${API_URL}/tutor`, {
@@ -25,18 +36,15 @@ async function askAITutor() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                question: question
-            })
+            body: JSON.stringify({ question: question })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.message || "Backend error");
+            throw new Error(data.error || data.message || "Server error");
         }
 
-        // Display AI response
         answerBox.innerText =
             data.answer ||
             data.response ||
@@ -45,23 +53,20 @@ async function askAITutor() {
 
     } catch (error) {
         console.error("AI Tutor Error:", error);
-
-        answerBox.innerText =
-            "Unable to connect to backend. Please try again.\n\n" +
-            "Error: " + error.message;
+        answerBox.innerText = "Error: " + error.message;
 
     } finally {
-        askButton.disabled = false;
-        askButton.innerText = "Ask AI Tutor";
+        if (askButton) {
+            askButton.disabled = false;
+        }
     }
 }
 
-// Button click event
-askButton.addEventListener("click", askAITutor);
+// Support both index.html and tutor.html
+document.addEventListener("DOMContentLoaded", function () {
+    const button = document.getElementById("askButton");
 
-// Press Enter to ask a question
-questionInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        askAITutor();
+    if (button) {
+        button.addEventListener("click", askTutor);
     }
 });

@@ -4,14 +4,13 @@ from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from agents.coordinator import EduAgentCoordinator
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DOCS_DIR = os.path.join(BASE_DIR, "docs")
 
 app = Flask(__name__, static_folder=DOCS_DIR)
 CORS(app)
 
 coordinator = EduAgentCoordinator()
-
 
 # Frontend Home Page
 @app.route("/")
